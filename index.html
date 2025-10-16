@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TO-DO IT</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header-card">
+      <h1>TO-DO LIST</h1>
+      <p class="subtitle">Manage tasks — simple & clean</p>
+    </header>
+
+    <!-- Dashboard stats -->
+    <section class="stats-card">
+      <div class="stat">
+        <small>TOTAL TASKS</small>
+        <div class="stat-value" id="totalTasks">0</div>
+      </div>
+      <div class="stat">
+        <small>COMPLETED</small>
+        <div class="stat-value completed" id="completedTasks">0</div>
+      </div>
+      <div class="stat">
+        <small>PENDING</small>
+        <div class="stat-value pending" id="pendingTasks">0</div>
+      </div>
+      <div class="stat">
+        <small>PROGRESS</small>
+        <div class="stat-value progress" id="progressPercent">0%</div>
+      </div>
+    </section>
+
+    <section class="input-card">
+      <form id="todoForm" class="todo-form" autocomplete="off">
+        <input id="todoText" type="text" placeholder="Add a todo..." />
+        <input id="todoDate" type="date" />
+        <button type="submit" class="btn-add" title="Add task">＋</button>
+      </form>
+        <div class="controls">
+          <input id="searchInput" type="search" placeholder="Search tasks... (Ctrl+F)" />
+          <div class="controls">
+            <div class="left-controls">
+              <label for="filterSelect" class="control-label">Filter:</label>
+              <select id="filterSelect" onchange="filterTasks(this.value)" class="control-select">
+                <option value="all">All</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+                <option value="overdue">Overdue</option>
+              </select>
+            </div>
+            <div class="right-controls">
+              <label for="sortSelect" class="control-label">Sort by date:</label>
+              <select id="sortSelect" onchange="sortTasks(this.value)" class="control-select">
+                <option value="newest">Newest</option>
+                <option value="oldest">Oldest</option>
+              </select>
+            </div>
+          </div>
+        <button id="deleteAllBtn" class="btn-danger">DELETE ALL</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="list-card">
+      <div class="list-header">
+        <div>TASK</div>
+        <div>DUE DATE</div>
+        <div>STATUS</div>
+        <div>ACTIONS</div>
+      </div>
+      <ul id="todoList" class="todo-list">
+        <!-- tasks rendered here -->
+      </ul>
+
+      <div id="emptyMsg" class="empty-msg">No tasks found</div>
+    </section>
+
+    <footer class="footer">
+      <p>Developed by <a href="https://www.linkedin.com/in/bayu-pangestu-0609a9265/" target="_blank">BAYU PANGESTU</a></p>
+    </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
